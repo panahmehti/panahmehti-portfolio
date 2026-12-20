@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panah Mehti — Foto & Video</title>
+<meta name="claude:search" content="Foto və video sənətçisinin portfolio saytı. Ana səhifə ikiyə bölünmüş böyük cover: Foto və Video. Hər bölmə layihə qalereyasına açılır, bir də Haqqımda/Əlaqə səhifəsi var. Minimalist, qara-ağ, bir qızılı vurğu rəngi ilə.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --ink:#17150f; --ink-soft:#4a473d; --accent:#a9802f;
+  --line:#dcd8ce; --card:#efece3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121210; --ink:#efece3; --ink-soft:#b8b4a8; --accent:#cda75c;
+    --line:#2c2a24; --card:#1b1a16;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121210; --ink:#efece3; --ink-soft:#b8b4a8; --accent:#cda75c;
+  --line:#2c2a24; --card:#1b1a16;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+h1,h2,.display{font-family:'Fraunces',serif;}
+a{color:inherit;}
+.nav{
+  position:sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px clamp(20px,5vw,56px);
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.nav::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10;}
+.brand{font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; letter-spacing:.01em; text-decoration:none;}
+.links{display:flex; gap:clamp(16px,3vw,34px); font-size:.92rem;}
+.links a{text-decoration:none; color:var(--ink-soft); padding-bottom:3px; border-bottom:1px solid transparent;}
+.links a.active{color:var(--ink); border-color:var(--accent);}
+.view{display:none;}
+.view.active{display:block;}
+
+/* HOME */
+.split{display:flex; min-height:calc(100vh - 68px); flex-wrap:wrap;}
+.cover{
+  position:relative; flex:1 1 50%; min-width:280px; min-height:420px;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  text-decoration:none; color:#f6f4ef;
+  cursor:pointer; isolation:isolate;
+}
+.cover .bg{position:absolute; inset:0; transition:transform .6s ease;}
+.cover:hover .bg{transform:scale(1.04);}
+.cover.foto .bg{background:
+  linear-gradient(0deg, rgba(10,10,8,.45), rgba(10,10,8,.45)),
+  repeating-linear-gradient(135deg, #3b3528 0 3px, #352f22 3px 6px),
+  linear-gradient(135deg,#6b5a3a,#2a2416);
+  /* Cover şəklinizi bura qoymaq üçün bu background sətirlərini silib: background-image:url('ŞƏKİL_LİNKİ'); background-size:cover; background-position:center; yazın. */}
+.cover.video .bg{background:
+  linear-gradient(0deg, rgba(10,10,8,.45), rgba(10,10,8,.45)),
+  repeating-linear-gradient(135deg, #263231 0 3px, #202b2a 3px 6px),
+  linear-gradient(135deg,#3b5250,#141b1a);
+  /* Cover şəklinizi bura qoymaq üçün eyni qaydada background-image əlavə edin. */}
+.cover .label{position:relative; padding:clamp(24px,5vw,56px); z-index:1; text-align:center;}
+.cover .label .eyebrow{display:block; font-size:.78rem; color:#e8e3d4; opacity:.8; margin-bottom:6px; letter-spacing:.04em;}
+.cover .label h2{font-size:clamp(2.2rem,6vw,4rem); margin:0; font-weight:600;}
+
+/* GRID VIEWS */
+.wrap{padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px) 80px;}
+.intro{max-width:620px; margin-bottom:40px;}
+.intro h2{font-size:clamp(1.8rem,4vw,2.6rem); margin:0 0 10px;}
+.intro p{color:var(--ink-soft); line-height:1.6; margin:0;}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px;}
+.card{background:var(--card); border:1px solid var(--line); overflow:hidden;}
+.thumb{aspect-ratio:4/3; background:linear-gradient(135deg,#7a6b46,#2a2416); position:relative;}
+.card.video .thumb{aspect-ratio:16/9; background:linear-gradient(135deg,#4a6260,#141b1a);}
+.card.video .thumb::after{
+  content:"▶"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:#f6f4ef; font-size:1.3rem; opacity:.85;
+}
+.meta{padding:16px 18px;}
+.meta .t{font-weight:500; margin-bottom:4px;}
+.meta .s{font-size:.85rem; color:var(--ink-soft);}
+
+/* ABOUT */
+.about{max-width:560px;}
+.about p{line-height:1.7; color:var(--ink-soft);}
+.contact-list{list-style:none; padding:0; margin:28px 0 0; display:flex; flex-direction:column; gap:10px;}
+.contact-list a{text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:3px; width:fit-content;}
+.contact-list a:hover{border-color:var(--accent);}
+.note{font-size:.8rem; color:var(--ink-soft); margin-top:46px; border-top:1px solid var(--line); padding-top:16px;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#home">Panah Mehti</a>
+  <div class="links">
+    <a href="#foto">Foto</a>
+    <a href="#video">Video</a>
+    <a href="#about">Haqqımda</a>
+  </div>
+</nav>
+
+<section id="view-home" class="view">
+  <div class="split">
+    <a class="cover foto" href="#foto"><span class="bg"></span>
+      <span class="label"><span class="eyebrow">Qalereya</span><h2>Foto</h2></span>
+    </a>
+    <a class="cover video" href="#video"><span class="bg"></span>
+      <span class="label"><span class="eyebrow">Qalereya</span><h2>Video</h2></span>
+    </a>
+  </div>
+</section>
+
+<section id="view-foto" class="view">
+  <div class="wrap">
+    <div class="intro"><h2>Foto işləri</h2><p>Seçilmiş layihələr. Hər kart öz layihə səhifənizə keçid olacaq — şəkil və mətni öz işinizlə dəyişin.</p></div>
+    <div class="grid" id="foto-grid"></div>
+  </div>
+</section>
+
+<section id="view-video" class="view">
+  <div class="wrap">
+    <div class="intro"><h2>Video işləri</h2><p>Hər cover horizontal (16:9) saxlanılır; videonun özü öz nisbətində (vertikal daxil) layihə səhifəsində açılacaq.</p></div>
+    <div class="grid" id="video-grid"></div>
+  </div>
+</section>
+
+<section id="view-about" class="view">
+  <div class="wrap about">
+    <h2>Haqqımda</h2>
+    <p>Bakı əsaslı foto və video sənətçisiyəm. İşlərim tədbir, portret və marka hekayələri arasında dəyişir. Hazırda süni intellekt dəstəkli video işlərini də əlavə etməyə hazırlaşıram.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:hello@panahmehti.com">hello@panahmehti.com</a></li>
+      <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="#" target="_blank" rel="noopener">Behance</a></li>
+    </ul>
+    <p class="note">panahmehti.com</p>
+  </div>
+</section>
+
+<script>
+const views=["home","foto","video","about"];
+function render(){
+  const h=(location.hash||"#home").slice(1);
+  const name=views.includes(h)?h:"home";
+  views.forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("active",v===name);
+  });
+  document.querySelectorAll(".links a").forEach(a=>{
+    a.classList.toggle("active", a.getAttribute("href")==="#"+name);
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+window.addEventListener("load",render);
+
+function makeCards(container,count,isVideo){
+  let html="";
+  for(let i=1;i<=count;i++){
+    html+=`<div class="card${isVideo?' video':''}">
+      <div class="thumb"></div>
+      <div class="meta"><div class="t">Layihə ${String(i).padStart(2,'0')}</div><div class="s">${isVideo?'Video':'Foto'} · qısa təsvir</div></div>
+    </div>`;
+  }
+  container.innerHTML=html;
+}
+makeCards(document.getElementById("foto-grid"),6,false);
+makeCards(document.getElementById("video-grid"),6,true);
+</script>
+</body>
+</html>
